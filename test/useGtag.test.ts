@@ -29,13 +29,7 @@ afterEach(() => {
 describe('initialize', () => {
   it('runs the top-level initCommands and js once across tag IDs', async () => {
     imports.options = moduleOptions({
-      initCommands: [
-        [
-          'consent',
-          'default',
-          { analytics_storage: 'denied' },
-        ],
-      ],
+      initCommands: [['consent', 'default', { analytics_storage: 'denied' }]],
     })
     const readDataLayer = stubDataLayer()
     const { useGtag } = await import('../src/runtime/composables/useGtag')
@@ -45,15 +39,8 @@ describe('initialize', () => {
     initialize('G-TENANT-B')
 
     expect(readDataLayer()).toEqual([
-      [
-        'consent',
-        'default',
-        { analytics_storage: 'denied' },
-      ],
-      [
-        'js',
-        expect.any(Date),
-      ],
+      ['consent', 'default', { analytics_storage: 'denied' }],
+      ['js', expect.any(Date)],
       ['config', 'G-TENANT-A', {}],
       ['config', 'G-TENANT-B', {}],
     ])
@@ -61,13 +48,7 @@ describe('initialize', () => {
 
   it('skips the top-level initCommands for initialize(id) with tags and no id', async () => {
     imports.options = moduleOptions({
-      initCommands: [
-        [
-          'consent',
-          'default',
-          { analytics_storage: 'denied' },
-        ],
-      ],
+      initCommands: [['consent', 'default', { analytics_storage: 'denied' }]],
       tags: ['G-TAGS'],
     })
     const readDataLayer = stubDataLayer()
@@ -76,10 +57,7 @@ describe('initialize', () => {
     useGtag().initialize('G-CUSTOM')
 
     expect(readDataLayer()).toEqual([
-      [
-        'js',
-        expect.any(Date),
-      ],
+      ['js', expect.any(Date)],
       ['config', 'G-CUSTOM', {}],
       ['config', 'G-TAGS', {}],
     ])
@@ -87,13 +65,7 @@ describe('initialize', () => {
 
   it('holds a consent update sent before initialize(id) until after the config command', async () => {
     imports.options = moduleOptions({
-      initCommands: [
-        [
-          'consent',
-          'default',
-          { analytics_storage: 'denied' },
-        ],
-      ],
+      initCommands: [['consent', 'default', { analytics_storage: 'denied' }]],
     })
     const readDataLayer = stubDataLayer()
     const { useGtag } = await import('../src/runtime/composables/useGtag')
@@ -103,21 +75,10 @@ describe('initialize', () => {
     initialize('G-TENANT')
 
     expect(readDataLayer()).toEqual([
-      [
-        'consent',
-        'default',
-        { analytics_storage: 'denied' },
-      ],
-      [
-        'js',
-        expect.any(Date),
-      ],
+      ['consent', 'default', { analytics_storage: 'denied' }],
+      ['js', expect.any(Date)],
       ['config', 'G-TENANT', {}],
-      [
-        'consent',
-        'update',
-        { analytics_storage: 'granted' },
-      ],
+      ['consent', 'update', { analytics_storage: 'granted' }],
     ])
   })
 
@@ -131,10 +92,7 @@ describe('initialize', () => {
     useGtag().initialize()
 
     expect(readDataLayer()).toEqual([
-      [
-        'js',
-        expect.any(Date),
-      ],
+      ['js', expect.any(Date)],
       ['config', 'G-ONE', {}],
       ['event', 'login'],
     ])
@@ -150,9 +108,7 @@ describe('initialize', () => {
     const lengthAfterInitialize = readDataLayer().length
     gtag('event', 'login')
 
-    expect(readDataLayer().slice(lengthAfterInitialize)).toEqual([
-      ['event', 'login'],
-    ])
+    expect(readDataLayer().slice(lengthAfterInitialize)).toEqual([['event', 'login']])
   })
 })
 

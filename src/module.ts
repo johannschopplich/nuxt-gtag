@@ -132,27 +132,28 @@ export default defineNuxtModule<ModuleOptions>({
   setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
 
-    nuxt.options.runtimeConfig.public.gtag = defu(
-      nuxt.options.runtimeConfig.public.gtag,
-      options,
-    )
+    nuxt.options.runtimeConfig.public.gtag = defu(nuxt.options.runtimeConfig.public.gtag, options)
 
     if (!options.enabled) {
-      addImports(['useGtag', 'useTrackEvent'].map(name => ({
-        from: resolve(`runtime/composables/${name}Mock`),
-        name: `${name}Mock`,
-        as: name,
-      })))
+      addImports(
+        ['useGtag', 'useTrackEvent'].map((name) => ({
+          from: resolve(`runtime/composables/${name}Mock`),
+          name: `${name}Mock`,
+          as: name,
+        })),
+      )
 
       return
     }
 
     nuxt.options.build.transpile.push(resolve('runtime'))
 
-    addImports(['useGtag', 'useTrackEvent'].map(name => ({
-      from: resolve(`runtime/composables/${name}`),
-      name,
-    })))
+    addImports(
+      ['useGtag', 'useTrackEvent'].map((name) => ({
+        from: resolve(`runtime/composables/${name}`),
+        name,
+      })),
+    )
 
     addPlugin({
       src: resolve('runtime/plugin.client'),

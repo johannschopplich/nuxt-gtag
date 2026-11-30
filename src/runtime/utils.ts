@@ -43,16 +43,13 @@ export function initGtag({ tags }: { tags: GoogleTagOptions[] }) {
   window.dataLayer = window.dataLayer || []
 
   for (const tag of tags) {
-    if (!tag.initCommands || executedInitCommands.has(tag.initCommands))
-      continue
+    if (!tag.initCommands || executedInitCommands.has(tag.initCommands)) continue
 
-    for (const command of tag.initCommands)
-      pushCommand(...command)
+    for (const command of tag.initCommands) pushCommand(...command)
     executedInitCommands.add(tag.initCommands)
   }
 
-  if (configuredTagIds.size === 0)
-    pushCommand('js', new Date())
+  if (configuredTagIds.size === 0) pushCommand('js', new Date())
 
   for (const tag of tags) {
     pushCommand('config', tag.id, tag.config ?? {})
@@ -65,9 +62,7 @@ export function initGtag({ tags }: { tags: GoogleTagOptions[] }) {
 export function createScriptHead(options: Required<ModuleOptions>, id: string) {
   const src = withQuery(options.url, { id })
   // Sanitize the loading strategy.
-  const strategy = options.loadingStrategy === 'async'
-    ? 'async'
-    : 'defer'
+  const strategy = options.loadingStrategy === 'async' ? 'async' : 'defer'
 
   return {
     link: [
@@ -88,10 +83,9 @@ export function createScriptHead(options: Required<ModuleOptions>, id: string) {
 }
 
 export function resolveTags(options: Required<ModuleOptions>) {
-  const tags: GoogleTagOptions[] = options.tags.filter(Boolean)
-    .map(tag => typeof tag === 'string'
-      ? { id: tag }
-      : tag)
+  const tags: GoogleTagOptions[] = options.tags
+    .filter(Boolean)
+    .map((tag) => (typeof tag === 'string' ? { id: tag } : tag))
 
   if (options.id) {
     const { id, config, initCommands } = options
@@ -103,13 +97,10 @@ export function resolveTags(options: Required<ModuleOptions>) {
   // and `config`.
   const tagsById = new Map<string, GoogleTagOptions>()
   for (const tag of tags) {
-    if (!tagsById.has(tag.id))
-      tagsById.set(tag.id, tag)
+    if (!tagsById.has(tag.id)) tagsById.set(tag.id, tag)
   }
 
-  return [
-    ...tagsById.values(),
-  ]
+  return [...tagsById.values()]
 }
 
 function pushCommand(..._args: any[]) {

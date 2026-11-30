@@ -10,14 +10,12 @@ export default defineNuxtPlugin({
     const options = useRuntimeConfig().public.gtag as Required<ModuleOptions>
     // A third-party snippet such as Google Tag Manager may read `window.dataLayer`
     // before the visitor consents, so manual mode leaves every command to `initialize`.
-    if (options.initMode === 'manual')
-      return
+    if (options.initMode === 'manual') return
 
     const tags = resolveTags(options)
     const [firstTag] = tags
 
-    if (!firstTag)
-      return
+    if (!firstTag) return
 
     initGtag({ tags })
     useHead(createScriptHead(options, firstTag.id))

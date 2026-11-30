@@ -35,8 +35,8 @@ export default defineNuxtConfig({
   modules: ['nuxt-gtag'],
 
   gtag: {
-    id: 'G-XXXXXXXXXX'
-  }
+    id: 'G-XXXXXXXXXX',
+  },
 })
 ```
 
@@ -56,9 +56,9 @@ export default defineNuxtConfig({
   gtag: {
     id: 'G-XXXXXXXXXX',
     config: {
-      page_title: 'My Custom Page Title'
-    }
-  }
+      page_title: 'My Custom Page Title',
+    },
+  },
 })
 ```
 
@@ -72,8 +72,8 @@ export default defineNuxtConfig({
 
   gtag: {
     enabled: process.env.NODE_ENV === 'production',
-    id: 'G-XXXXXXXXXX'
-  }
+    id: 'G-XXXXXXXXXX',
+  },
 })
 ```
 
@@ -95,13 +95,13 @@ export default defineNuxtConfig({
       {
         id: 'G-XXXXXXXXXX',
         config: {
-          page_title: 'My Custom Page Title'
-        }
+          page_title: 'My Custom Page Title',
+        },
       },
       // Second Google tag ID for Floodlight
-      'DC-ZZZZZZZZZZ'
-    ]
-  }
+      'DC-ZZZZZZZZZZ',
+    ],
+  },
 })
 ```
 
@@ -142,10 +142,10 @@ export default defineNuxtConfig({
           ad_storage: 'denied',
           analytics_storage: 'denied',
           wait_for_update: 500,
-        }
-      ]
-    ]
-  }
+        },
+      ],
+    ],
+  },
 })
 ```
 
@@ -162,7 +162,7 @@ function allConsentGranted() {
     ad_user_data: 'granted',
     ad_personalization: 'granted',
     ad_storage: 'granted',
-    analytics_storage: 'granted'
+    analytics_storage: 'granted',
   })
 }
 ```
@@ -177,8 +177,8 @@ export default defineNuxtConfig({
 
   gtag: {
     initMode: 'manual',
-    id: 'G-XXXXXXXXXX'
-  }
+    id: 'G-XXXXXXXXXX',
+  },
 })
 ```
 
@@ -190,9 +190,7 @@ const { initialize } = useGtag()
 </script>
 
 <template>
-  <button @click="initialize()">
-    Grant Consent
-  </button>
+  <button @click="initialize()">Grant Consent</button>
 </template>
 ```
 
@@ -214,16 +212,16 @@ function acceptTracking() {
 
 ## Module Options
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `enabled` | `boolean` | `true` | Whether to [enable the Google tag module](#enable-the-module-per-environment) for the current environment. |
-| `initMode` | `'auto' \| 'manual'` | `'auto'` | Whether to initialize the Google tag script immediately after the page has loaded. Set it to `'manual'` to initialize with [`initialize`](#initialize) instead. |
-| `id` | `string` | `''` | The Google tag ID to initialize. |
-| `initCommands` | `[command, ...args][]` | `[]` | Commands to run before the tag ID is configured, such as the [default consent state](#set-up-google-consent-mode). Entries in `tags` carry their own. |
-| `config` | `ControlParams \| EventParams \| ConfigParams \| CustomParams` | `{}` | The [configuration parameters](https://developers.google.com/analytics/devguides/collection/ga4/reference/config) passed to the `config` command. Entries in `tags` carry their own. |
-| `tags` | `(string \| GoogleTagOptions)[]` | `[]` | Further tags to initialize, for [sending data to more than one destination](#add-multiple-google-tags). |
-| `loadingStrategy` | `'async' \| 'defer'` | `'defer'` | Whether the `gtag.js` script is loaded with `async` or with `defer`. |
-| `url` | `string` | `'https://www.googletagmanager.com/gtag/js'` | The URL to load the `gtag.js` script from. |
+| Option            | Type                                                           | Default                                      | Description                                                                                                                                                                          |
+| ----------------- | -------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enabled`         | `boolean`                                                      | `true`                                       | Whether to [enable the Google tag module](#enable-the-module-per-environment) for the current environment.                                                                           |
+| `initMode`        | `'auto' \| 'manual'`                                           | `'auto'`                                     | Whether to initialize the Google tag script immediately after the page has loaded. Set it to `'manual'` to initialize with [`initialize`](#initialize) instead.                      |
+| `id`              | `string`                                                       | `''`                                         | The Google tag ID to initialize.                                                                                                                                                     |
+| `initCommands`    | `[command, ...args][]`                                         | `[]`                                         | Commands to run before the tag ID is configured, such as the [default consent state](#set-up-google-consent-mode). Entries in `tags` carry their own.                                |
+| `config`          | `ControlParams \| EventParams \| ConfigParams \| CustomParams` | `{}`                                         | The [configuration parameters](https://developers.google.com/analytics/devguides/collection/ga4/reference/config) passed to the `config` command. Entries in `tags` carry their own. |
+| `tags`            | `(string \| GoogleTagOptions)[]`                               | `[]`                                         | Further tags to initialize, for [sending data to more than one destination](#add-multiple-google-tags).                                                                              |
+| `loadingStrategy` | `'async' \| 'defer'`                                           | `'defer'`                                    | Whether the `gtag.js` script is loaded with `async` or with `defer`.                                                                                                                 |
+| `url`             | `string`                                                       | `'https://www.googletagmanager.com/gtag/js'` | The URL to load the `gtag.js` script from.                                                                                                                                           |
 
 ## Composables
 
@@ -257,7 +255,7 @@ const { gtag } = useGtag()
 
 gtag('event', 'screen_view', {
   app_name: 'My App',
-  screen_name: 'Home'
+  screen_name: 'Home',
 })
 ```
 
@@ -265,7 +263,7 @@ gtag('event', 'screen_view', {
 
 Injects the `gtag.js` script into the document's head and configures the tag IDs. [`gtag`](#gtag) calls made before the first tag ID is configured are held and follow its `config` command. With a tag ID in the module options, it requires [`initMode: 'manual'`](#load-the-gtagjs-script-manually).
 
-The function accepts an optional ID for a Google tag that the module options do not carry. The ID joins the ones from your configuration rather than replacing them, so the call configures that tag *and* every tag still waiting.
+The function accepts an optional ID for a Google tag that the module options do not carry. The ID joins the ones from your configuration rather than replacing them, so the call configures that tag _and_ every tag still waiting.
 
 A tag ID is configured once. Calling `initialize` again passes only the IDs it has not configured yet to the `config` command, so a consent flow may call it as often as it needs to.
 
@@ -291,7 +289,7 @@ Fires a recommended or custom event, optionally with parameters that describe it
 
 ```ts
 useTrackEvent('login', {
-  method: 'Google'
+  method: 'Google',
 })
 ```
 
@@ -300,7 +298,7 @@ useTrackEvent('login', {
 ```ts
 function useTrackEvent(
   eventName: EventNames | (string & {}),
-  eventParams?: ControlParams | EventParams | CustomParams
+  eventParams?: ControlParams | EventParams | CustomParams,
 ): void
 ```
 

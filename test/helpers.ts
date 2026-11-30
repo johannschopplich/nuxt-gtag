@@ -18,5 +18,5 @@ export function moduleOptions(options: Partial<ModuleOptions> = {}): Required<Mo
 export function stubDataLayer() {
   const dataLayer: IArguments[] = []
   vi.stubGlobal('window', { dataLayer })
-  return () => dataLayer.map(command => Array.from(command))
+  return () => dataLayer.map((command) => Array.from(command))
 }

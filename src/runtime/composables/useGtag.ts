@@ -1,33 +1,31 @@
 import type { ModuleOptions } from '../../module'
 import type { Gtag } from '../types'
 import { useHead, useRuntimeConfig } from '#imports'
-import { disableAnalytics as _disableAnalytics, enableAnalytics as _enableAnalytics } from '../analytics'
+import {
+  disableAnalytics as _disableAnalytics,
+  enableAnalytics as _enableAnalytics,
+} from '../analytics'
 import { configuredTagIds, createScriptHead, gtag, initGtag, resolveTags } from '../utils'
 
 export function useGtag() {
   const options = useRuntimeConfig().public.gtag as Required<ModuleOptions>
   const rawTags = resolveTags(options)
 
-  const _gtag: Gtag = import.meta.server
-    ? () => {}
-    : gtag
+  const _gtag: Gtag = import.meta.server ? () => {} : gtag
 
   const getTag = (id?: string) => {
     const tags = [...rawTags]
-    let tag = tags.find(tag => tag.id === id)
+    let tag = tags.find((tag) => tag.id === id)
 
     if (!tag) {
       if (id) {
         tag = {
           id,
-          initCommands: options.id || rawTags.length === 0
-            ? options.initCommands
-            : undefined,
+          initCommands: options.id || rawTags.length === 0 ? options.initCommands : undefined,
           config: options.config,
         }
         tags.unshift(tag)
-      }
-      else {
+      } else {
         tag = tags[0]
       }
     }
@@ -50,12 +48,10 @@ export function useGtag() {
   const initialize = (id?: string) => {
     if (import.meta.client) {
       const { tag, tags } = getTag(id)
-      if (!tag)
-        return logMissingTagId('initialize')
+      if (!tag) return logMissingTagId('initialize')
 
-      const pendingTags = tags.filter(candidate => !configuredTagIds.has(candidate.id))
-      if (pendingTags.length > 0)
-        initGtag({ tags: pendingTags })
+      const pendingTags = tags.filter((candidate) => !configuredTagIds.has(candidate.id))
+      if (pendingTags.length > 0) initGtag({ tags: pendingTags })
 
       // Inject the Google tag script if it wasn't injected by the client plugin.
       if (!document.head.querySelector('script[data-gtag]'))
@@ -75,8 +71,7 @@ export function useGtag() {
   function disableAnalytics(id?: string) {
     if (import.meta.client) {
       const tagId = getAnalyticsTagId(id)
-      if (!tagId)
-        return logMissingTagId('disableAnalytics')
+      if (!tagId) return logMissingTagId('disableAnalytics')
 
       _disableAnalytics(tagId)
     }
@@ -94,8 +89,7 @@ export function useGtag() {
   function enableAnalytics(id?: string) {
     if (import.meta.client) {
       const tagId = getAnalyticsTagId(id)
-      if (!tagId)
-        return logMissingTagId('enableAnalytics')
+      if (!tagId) return logMissingTagId('enableAnalytics')
 
       _enableAnalytics(tagId)
     }

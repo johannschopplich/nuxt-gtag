@@ -5,7 +5,10 @@ if (import.meta.server) {
   useHead({
     title: 'Nuxt Gtag',
     link: [
-      { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css' },
+      {
+        rel: 'stylesheet',
+        href: 'https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css',
+      },
     ],
   })
 }
@@ -25,10 +28,8 @@ function init() {
 }
 
 function toggleAnalytics() {
-  if (!isAnalyticsActive.value)
-    enableAnalytics()
-  else
-    disableAnalytics()
+  if (!isAnalyticsActive.value) enableAnalytics()
+  else disableAnalytics()
 
   isAnalyticsActive.value = !isAnalyticsActive.value
 }
@@ -59,16 +60,12 @@ function trackEvent() {
 
   <h3>Usage</h3>
   <p>
-    <button @click="init">
-      Initialize <code>gtag.js</code>
-    </button>
+    <button @click="init">Initialize <code>gtag.js</code></button>
     &nbsp;
     <button @click="toggleAnalytics">
       {{ isAnalyticsActive ? 'Disable' : 'Enable' }} Analytics
     </button>
     &nbsp;
-    <button @click="trackEvent">
-      Track event
-    </button>
+    <button @click="trackEvent">Track event</button>
   </p>
 </template>

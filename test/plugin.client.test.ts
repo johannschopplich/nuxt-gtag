@@ -29,10 +29,7 @@ describe('plugin', () => {
     plugin({} as NuxtApp)
 
     expect(readDataLayer()).toEqual([
-      [
-        'js',
-        expect.any(Date),
-      ],
+      ['js', expect.any(Date)],
       ['config', 'G-ONE', {}],
     ])
   })
@@ -41,13 +38,7 @@ describe('plugin', () => {
     imports.options = moduleOptions({
       initMode: 'manual',
       id: 'G-ONE',
-      initCommands: [
-        [
-          'consent',
-          'default',
-          { analytics_storage: 'denied' },
-        ],
-      ],
+      initCommands: [['consent', 'default', { analytics_storage: 'denied' }]],
     })
     const readDataLayer = stubDataLayer()
     const { default: plugin } = await import('../src/runtime/plugin.client')

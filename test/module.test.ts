@@ -15,8 +15,7 @@ describe('module', () => {
       expect(nuxt.options.runtimeConfig.public.gtag).toMatchObject({
         enabled: false,
       })
-    }
-    finally {
+    } finally {
       await nuxt.close()
     }
   })

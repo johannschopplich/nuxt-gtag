@@ -38,11 +38,14 @@ export interface GtagCommands {
   config: [targetId: string, config?: ControlParams | EventParams | ConfigParams | CustomParams]
   set: [targetId: string, config: CustomParams | boolean | string] | [config: CustomParams]
   js: [config: Date]
-  event: [eventName: EventNames | (string & {}), eventParams?: ControlParams | EventParams | CustomParams]
+  event: [
+    eventName: EventNames | (string & {}),
+    eventParams?: ControlParams | EventParams | CustomParams,
+  ]
   get: [
-      targetId: string,
-      fieldName: FieldNames | string,
-      callback?: (field?: string | CustomParams) => any,
+    targetId: string,
+    fieldName: FieldNames | string,
+    callback?: (field?: string | CustomParams) => any,
   ]
   consent: [consentArg: ConsentArg | (string & {}), consentParams: ConsentParams]
 }
@@ -67,44 +70,44 @@ export interface ControlParams {
   event_timeout?: number
 }
 
-export type EventNames
-  = | 'add_payment_info'
-    | 'add_shipping_info'
-    | 'add_to_cart'
-    | 'add_to_wishlist'
-    | 'begin_checkout'
-    | 'checkout_progress'
-    | 'earn_virtual_currency'
-    | 'exception'
-    | 'generate_lead'
-    | 'join_group'
-    | 'level_end'
-    | 'level_start'
-    | 'level_up'
-    | 'login'
-    | 'page_view'
-    | 'post_score'
-    | 'purchase'
-    | 'refund'
-    | 'remove_from_cart'
-    | 'screen_view'
-    | 'search'
-    | 'select_content'
-    | 'select_item'
-    | 'select_promotion'
-    | 'set_checkout_option'
-    | 'share'
-    | 'sign_up'
-    | 'spend_virtual_currency'
-    | 'tutorial_begin'
-    | 'tutorial_complete'
-    | 'unlock_achievement'
-    | 'timing_complete'
-    | 'view_cart'
-    | 'view_item'
-    | 'view_item_list'
-    | 'view_promotion'
-    | 'view_search_results'
+export type EventNames =
+  | 'add_payment_info'
+  | 'add_shipping_info'
+  | 'add_to_cart'
+  | 'add_to_wishlist'
+  | 'begin_checkout'
+  | 'checkout_progress'
+  | 'earn_virtual_currency'
+  | 'exception'
+  | 'generate_lead'
+  | 'join_group'
+  | 'level_end'
+  | 'level_start'
+  | 'level_up'
+  | 'login'
+  | 'page_view'
+  | 'post_score'
+  | 'purchase'
+  | 'refund'
+  | 'remove_from_cart'
+  | 'screen_view'
+  | 'search'
+  | 'select_content'
+  | 'select_item'
+  | 'select_promotion'
+  | 'set_checkout_option'
+  | 'share'
+  | 'sign_up'
+  | 'spend_virtual_currency'
+  | 'tutorial_begin'
+  | 'tutorial_complete'
+  | 'unlock_achievement'
+  | 'timing_complete'
+  | 'view_cart'
+  | 'view_item'
+  | 'view_item_list'
+  | 'view_promotion'
+  | 'view_search_results'
 
 export interface EventParams {
   checkout_option?: string

@@ -14,41 +14,45 @@ describe('resolveTags', () => {
   })
 
   it('normalizes a string entry of tags to an object', () => {
-    expect(resolveTags(moduleOptions({
-      tags: ['G-STRING'],
-    }))).toEqual([
-      { id: 'G-STRING' },
-    ])
+    expect(
+      resolveTags(
+        moduleOptions({
+          tags: ['G-STRING'],
+        }),
+      ),
+    ).toEqual([{ id: 'G-STRING' }])
   })
 
   it('drops a falsy entry of tags', () => {
     const tags = ['G-KEPT', '', undefined] as ModuleOptions['tags']
 
-    expect(resolveTags(moduleOptions({ tags }))).toEqual([
-      { id: 'G-KEPT' },
-    ])
+    expect(resolveTags(moduleOptions({ tags }))).toEqual([{ id: 'G-KEPT' }])
   })
 
   it('places id before the entries of tags', () => {
-    const resolved = resolveTags(moduleOptions({
-      id: 'G-FIRST',
-      tags: ['G-SECOND'],
-    }))
+    const resolved = resolveTags(
+      moduleOptions({
+        id: 'G-FIRST',
+        tags: ['G-SECOND'],
+      }),
+    )
 
-    expect(resolved.map(tag => tag.id)).toEqual(['G-FIRST', 'G-SECOND'])
+    expect(resolved.map((tag) => tag.id)).toEqual(['G-FIRST', 'G-SECOND'])
   })
 
   it('keeps one entry for a tag ID named by both id and tags', () => {
-    const resolved = resolveTags(moduleOptions({
-      id: 'G-SAME',
-      config: { send_page_view: false },
-      tags: [
-        {
-          id: 'G-SAME',
-          config: { send_page_view: true },
-        },
-      ],
-    }))
+    const resolved = resolveTags(
+      moduleOptions({
+        id: 'G-SAME',
+        config: { send_page_view: false },
+        tags: [
+          {
+            id: 'G-SAME',
+            config: { send_page_view: true },
+          },
+        ],
+      }),
+    )
 
     expect(resolved).toEqual([
       {
@@ -72,8 +76,8 @@ describe('createScriptHead', () => {
       ],
       script: [
         {
-          'src': 'https://www.googletagmanager.com/gtag/js?id=G-ONE',
-          'async': true,
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-ONE',
+          async: true,
           'data-gtag': '',
         },
       ],
@@ -90,27 +94,14 @@ describe('initGtag', () => {
       tags: [
         {
           id: 'G-ONE',
-          initCommands: [
-            [
-              'consent',
-              'default',
-              { ad_storage: 'denied' },
-            ],
-          ],
+          initCommands: [['consent', 'default', { ad_storage: 'denied' }]],
         },
       ],
     })
 
     expect(readDataLayer()).toEqual([
-      [
-        'consent',
-        'default',
-        { ad_storage: 'denied' },
-      ],
-      [
-        'js',
-        expect.any(Date),
-      ],
+      ['consent', 'default', { ad_storage: 'denied' }],
+      ['js', expect.any(Date)],
       ['config', 'G-ONE', {}],
     ])
   })
@@ -130,11 +121,7 @@ describe('initGtag', () => {
     })
 
     expect(readDataLayer().filter(([command]) => command === 'config')).toEqual([
-      [
-        'config',
-        'G-ONE',
-        { send_page_view: false },
-      ],
+      ['config', 'G-ONE', { send_page_view: false }],
       ['config', 'G-TWO', {}],
     ])
   })
